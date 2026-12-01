@@ -1,4 +1,4 @@
-import { parseBookingRequest, learnerLabel, type Booking } from './booking';
+import { parseBookingRequest, learnerLabel, PLATFORM_LABELS, type Booking } from './booking';
 import { bookingEmails, sendEmail, type MailConfig } from './email';
 import { googleConfig, type Env } from './env';
 import { busyIntervals, createMeetEvent } from './google';
@@ -45,7 +45,7 @@ export async function handleAvailability({ request, env }: Context): Promise<Res
   }
 }
 
-/** POST /api/book → creates the Google Meet event and emails the family and the owner. */
+/** POST /api/book → creates the calendar event (with a Google Meet link, or for a WhatsApp call) and emails both sides. */
 export async function handleBook({ request, env }: Context): Promise<Response> {
   let body: unknown;
   try {
@@ -91,15 +91,18 @@ export async function handleBook({ request, env }: Context): Promise<Response> {
     const booking: Booking = { ...req, start, end };
     const event = google
       ? await createMeetEvent(google, {
-          summary: `Free ${booking.course} trial · ${learnerLabel(booking)}`,
+          summary: `Free ${booking.course} trial · ${learnerLabel(booking)}${booking.platform === 'whatsapp' ? ' · WhatsApp' : ''}`,
           description: [
             `Free 30-minute ${booking.course} trial class with ${SITE_NAME}.`,
             '',
             `Learner: ${learnerLabel(booking)}`,
             `Contact: ${booking.name} · ${booking.email}${booking.phone ? ` · ${booking.phone}` : ''}`,
+            `Class on: ${PLATFORM_LABELS[booking.platform]}${booking.platform === 'whatsapp' ? ` (call ${booking.phone})` : ''}`,
             booking.notes ? `Notes: ${booking.notes}` : '',
             '',
-            'Join with the Google Meet link in this invitation.',
+            booking.platform === 'whatsapp'
+              ? 'The teacher will video call this WhatsApp number at the class time.'
+              : 'Join with the Google Meet link in this invitation.',
           ]
             .filter((line, i, all) => line || all[i - 1])
             .join('\n'),
@@ -107,6 +110,7 @@ export async function handleBook({ request, env }: Context): Promise<Response> {
           end,
           attendee: { email: booking.email, name: booking.name },
           timeZone: schedule.timeZone,
+          meet: booking.platform === 'meet',
         })
       : null;
 

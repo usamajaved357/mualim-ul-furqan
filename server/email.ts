@@ -64,21 +64,29 @@ export function bookingEmails(
 ): { family: EmailMessage; owner: EmailMessage } {
   const local = formatInZone(booking.start, booking.timeZone);
   const owner = formatInZone(booking.start, ownerTimeZone);
+  const whatsapp = booking.platform === 'whatsapp';
   const join = meetLink ?? 'The Google Meet link will follow in your calendar invitation.';
+  // A Meet class gets its link; a WhatsApp class gets the number the teacher will video call.
+  const classRow: [string, string] = whatsapp
+    ? ['WhatsApp video call', booking.phone]
+    : ['Google Meet', join];
+  const link = whatsapp ? undefined : (meetLink ?? undefined);
 
   const familyTitle = `Your free class is set for ${local.date} at ${local.time}`;
-  const familyIntro = `Assalamu alaikum ${booking.name}, your meeting is set on ${local.date} at ${local.time} (${booking.timeZone}). Join from any phone, tablet or laptop using the Google Meet link below. No account needed.`;
+  const familyIntro = whatsapp
+    ? `Assalamu alaikum ${booking.name}, your meeting is set on ${local.date} at ${local.time} (${booking.timeZone}). Your teacher will video call you on WhatsApp at ${booking.phone} at that time, so please keep WhatsApp open and your phone nearby.`
+    : `Assalamu alaikum ${booking.name}, your meeting is set on ${local.date} at ${local.time} (${booking.timeZone}). Join from any phone, tablet or laptop using the Google Meet link below. No account needed.`;
   const familyRows: [string, string][] = [
     ['Date', local.date],
     ['Time', `${local.time} (${booking.timeZone})`],
     ['Length', '30 minutes'],
     ['Course', booking.course],
     ['Learner', learnerLabel(booking)],
-    ['Google Meet', join],
+    classRow,
   ];
 
-  const ownerTitle = `New booking: ${owner.date} at ${owner.time}`;
-  const ownerIntro = `${booking.name} booked a free ${booking.course} class. The meeting is set on ${owner.date} at ${owner.time} (${ownerTimeZone}); that is ${local.time} for them in ${booking.timeZone}.`;
+  const ownerTitle = `New booking: ${owner.date} at ${owner.time}${whatsapp ? ' (WhatsApp)' : ''}`;
+  const ownerIntro = `${booking.name} booked a free ${booking.course} class on ${whatsapp ? 'WhatsApp' : 'Google Meet'}. The meeting is set on ${owner.date} at ${owner.time} (${ownerTimeZone}); that is ${local.time} for them in ${booking.timeZone}.${whatsapp ? ` Video call ${booking.phone} on WhatsApp at that time.` : ''}`;
   const ownerRows: [string, string][] = [
     ['Date', owner.date],
     ['Time', `${owner.time} (${ownerTimeZone})`],
@@ -89,7 +97,7 @@ export function bookingEmails(
     ['Learner', learnerLabel(booking)],
     ['Course', booking.course],
     ['Notes', booking.notes || '—'],
-    ['Google Meet', join],
+    classRow,
   ];
 
   return {
@@ -101,9 +109,9 @@ export function bookingEmails(
         familyTitle,
         familyRows,
         escapeHtml(familyIntro),
-        meetLink ? { href: meetLink, label: 'Join on Google Meet' } : undefined,
+        link ? { href: link, label: 'Join on Google Meet' } : undefined,
       ),
-      text: textBody(familyTitle, `${familyIntro}\n\n${siteName}`, familyRows, meetLink ?? undefined),
+      text: textBody(familyTitle, `${familyIntro}\n\n${siteName}`, familyRows, link),
     },
     owner: {
       to: ownerEmail,
@@ -113,9 +121,9 @@ export function bookingEmails(
         ownerTitle,
         ownerRows,
         escapeHtml(ownerIntro),
-        meetLink ? { href: meetLink, label: 'Open Google Meet' } : undefined,
+        link ? { href: link, label: 'Open Google Meet' } : undefined,
       ),
-      text: textBody(ownerTitle, ownerIntro, ownerRows, meetLink ?? undefined),
+      text: textBody(ownerTitle, ownerIntro, ownerRows, link),
     },
   };
 }

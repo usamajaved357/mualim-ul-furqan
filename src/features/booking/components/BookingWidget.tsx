@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn';
 import { buildWhatsAppLink, whatsappMessages } from '@/lib/whatsapp';
 import type { BookingState } from '../hooks/useBooking';
 import { AvailabilityNote } from './AvailabilityNote';
+import { PLATFORM_LABELS } from '../lib/api';
 import { BookingConfirmed } from './BookingConfirmed';
 import { DayPicker } from './DayPicker';
 import { DetailsForm } from './DetailsForm';
@@ -54,7 +55,7 @@ function Steps({ current }: { current: number }) {
   );
 }
 
-/** Google Meet booking: open slots from the teacher's calendar, details, then a confirmed invitation. */
+/** Booking: open slots from the teacher's calendar, details (Google Meet or WhatsApp), then a confirmed invitation. */
 export function BookingWidget({ booking }: { booking: BookingState }) {
   const { availability, result, slot } = booking;
   const step = result ? 2 : slot ? 1 : 0;
@@ -77,7 +78,7 @@ export function BookingWidget({ booking }: { booking: BookingState }) {
         <Steps current={step} />
         <span className="bg-mint text-brand inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-bold">
           <Icon name="video" size={15} />
-          30 min · Google Meet
+          30 min · {slot || result ? PLATFORM_LABELS[booking.form.platform] : 'Google Meet or WhatsApp'}
         </span>
       </div>
 
@@ -87,6 +88,8 @@ export function BookingWidget({ booking }: { booking: BookingState }) {
           <BookingConfirmed
             result={result}
             email={booking.form.email}
+            platform={booking.form.platform}
+            phone={booking.form.phone}
             timeZone={booking.timeZone}
             onReset={booking.reset}
           />

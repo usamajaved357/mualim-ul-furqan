@@ -1,6 +1,7 @@
 import { Icon, SegmentedControl } from '@/components/ui';
 import { COURSE_LABELS } from '@/types/domain';
 import type { BookingState } from '../hooks/useBooking';
+import { PLATFORM_LABELS } from '../lib/api';
 import { formatDayLong, formatTime, timeZoneCity } from '../lib/calendar';
 import { TextAreaField, TextField } from './Field';
 
@@ -9,11 +10,16 @@ const learnerOptions = [
   { value: 'child', label: 'My child' },
   { value: 'adult', label: 'Myself' },
 ] as const;
+const platformOptions = [
+  { value: 'meet', label: 'Google Meet' },
+  { value: 'whatsapp', label: 'WhatsApp video call' },
+] as const;
 
 export function DetailsForm({ booking }: { booking: BookingState }) {
   const { slot, timeZone, form, updateForm, errors, formError, submitting } = booking;
   if (!slot) return null;
   const child = form.learner === 'child';
+  const whatsapp = form.platform === 'whatsapp';
 
   return (
     <form
@@ -32,7 +38,8 @@ export function DetailsForm({ booking }: { booking: BookingState }) {
           <span className="flex flex-col leading-tight">
             <span className="font-display relative font-bold">{formatDayLong(slot, timeZone)}</span>
             <span className="text-mist relative text-sm font-semibold">
-              {formatTime(slot, timeZone)} ({timeZoneCity(timeZone)} time) · 30 min · Google Meet
+              {formatTime(slot, timeZone)} ({timeZoneCity(timeZone)} time) · 30 min ·{' '}
+              {PLATFORM_LABELS[form.platform]}
             </span>
           </span>
         </span>
@@ -54,6 +61,21 @@ export function DetailsForm({ booking }: { booking: BookingState }) {
           value={form.learner}
           onChange={(v) => updateForm('learner', v)}
         />
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-[13px] font-bold">Where should the class happen?</p>
+        <SegmentedControl
+          label="Class platform"
+          variant="track"
+          options={platformOptions}
+          value={form.platform}
+          onChange={(v) => updateForm('platform', v)}
+        />
+        <p className="text-muted text-[13px]">
+          {whatsapp
+            ? 'Your teacher will video call your WhatsApp number at the class time.'
+            : 'You get a private Google Meet link by email. It works in any browser, no account needed.'}
+        </p>
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-[13px] font-bold">Course</p>
@@ -89,7 +111,7 @@ export function DetailsForm({ booking }: { booking: BookingState }) {
         <TextField
           id="book-email"
           label="Email"
-          hint="the Meet link goes here"
+          hint={whatsapp ? 'for your confirmation' : 'the Meet link goes here'}
           type="email"
           inputMode="email"
           autoComplete="email"
@@ -100,8 +122,8 @@ export function DetailsForm({ booking }: { booking: BookingState }) {
         />
         <TextField
           id="book-phone"
-          label="WhatsApp"
-          hint="optional"
+          label={whatsapp ? 'WhatsApp number' : 'WhatsApp'}
+          hint={whatsapp ? 'we video call this number' : 'optional'}
           type="tel"
           inputMode="tel"
           autoComplete="tel"
@@ -109,6 +131,7 @@ export function DetailsForm({ booking }: { booking: BookingState }) {
           value={form.phone}
           onChange={(e) => updateForm('phone', e.target.value)}
           error={errors.phone}
+          required={whatsapp}
         />
       </div>
       <TextAreaField
@@ -139,7 +162,9 @@ export function DetailsForm({ booking }: { booking: BookingState }) {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted max-w-[300px] text-[13px]">
-          Free, no card needed. You and the teacher both get an email with the Google Meet link.
+          {whatsapp
+            ? 'Free, no card needed. You get a confirmation email, and your teacher calls you on WhatsApp.'
+            : 'Free, no card needed. You and the teacher both get an email with the Google Meet link.'}
         </p>
         <button
           type="submit"

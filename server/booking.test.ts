@@ -28,6 +28,21 @@ describe('parseBookingRequest', () => {
   it('does not need a child name for adult learners', () => {
     expect(parseBookingRequest({ ...valid, learner: 'adult', studentName: '' }).ok).toBe(true);
   });
+
+  it('defaults to Google Meet, and keeps the WhatsApp number optional there', () => {
+    const r = parseBookingRequest({ ...valid, phone: '' });
+    expect(r.ok && r.value.platform).toBe('meet');
+    const unknown = parseBookingRequest({ ...valid, platform: 'zoom' });
+    expect(unknown.ok && unknown.value.platform).toBe('meet');
+  });
+
+  it('needs a WhatsApp number for a WhatsApp class', () => {
+    const r = parseBookingRequest({ ...valid, platform: 'whatsapp', phone: '' });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.phone).toBe('Please enter your WhatsApp number.');
+    const ok = parseBookingRequest({ ...valid, platform: 'whatsapp' });
+    expect(ok.ok && ok.value.platform).toBe('whatsapp');
+  });
 });
 
 describe('bookingEmails', () => {
@@ -45,6 +60,24 @@ describe('bookingEmails', () => {
     expect(emails.family.subject).toBe('Your free class is set for Thursday 15 January 2026 at 12:30 pm');
     expect(emails.owner.subject).toBe('New booking: Thursday 15 January 2026 at 5:30 pm');
     expect(emails.family.text).toContain('https://meet.google.com/abc-defg-hij');
+  });
+
+  it('gives a WhatsApp class the number to call instead of a Meet link', () => {
+    const w = parseBookingRequest({ ...valid, platform: 'whatsapp' });
+    if (!w.ok) throw new Error('fixture invalid');
+    const mail = bookingEmails(
+      { ...w.value, start: new Date(valid.start), end: new Date('2026-01-15T18:00:00.000Z') },
+      {
+        meetLink: null,
+        ownerEmail: 'owner@example.com',
+        ownerTimeZone: 'Europe/London',
+        siteName: 'Mualim Ul Furqan',
+      },
+    );
+    expect(mail.family.text).toContain('video call you on WhatsApp at +1 555 010 0100');
+    expect(mail.family.text).not.toContain('Google Meet');
+    expect(mail.owner.subject).toBe('New booking: Thursday 15 January 2026 at 5:30 pm (WhatsApp)');
+    expect(mail.owner.text).toContain('Video call +1 555 010 0100 on WhatsApp');
   });
 
   it('escapes visitor input in HTML', () => {

@@ -4,12 +4,13 @@ import { site } from '@/config/site';
 import { cn } from '@/lib/cn';
 import { buildWhatsAppLink, whatsappMessages } from '@/lib/whatsapp';
 import type { BookingState } from '../hooks/useBooking';
+import { PLATFORM_LABELS } from '../lib/api';
 import { formatDayLong, formatTime, timeZoneCity } from '../lib/calendar';
 
 const promises: { icon: IconName; text: string }[] = [
   { icon: 'check', text: 'Free, no card or payment' },
   { icon: 'eye', text: 'Parents are welcome to watch' },
-  { icon: 'shield', text: 'Private Google Meet link, just for you' },
+  { icon: 'shield', text: 'Private one-on-one class, just for you' },
 ];
 
 function Row({ label, value, filled }: { label: string; value: string; filled: boolean }) {
@@ -66,7 +67,7 @@ export function BookingSummary({ booking }: { booking: BookingState }) {
             value={form.learner === 'child' ? (form.studentName ? form.studentName : 'Your child') : 'You'}
             filled
           />
-          <Row label="Length" value="30 minutes · Google Meet" filled />
+          <Row label="Length" value={`30 minutes · ${PLATFORM_LABELS[form.platform]}`} filled />
         </dl>
 
         <ul className="relative mt-5 flex flex-col gap-2.5">

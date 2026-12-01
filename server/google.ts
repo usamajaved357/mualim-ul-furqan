@@ -52,6 +52,8 @@ export interface CalendarEventInput {
   end: Date;
   attendee: { email: string; name: string };
   timeZone: string;
+  /** Attach a Google Meet link (false for a class held on WhatsApp). */
+  meet: boolean;
 }
 
 export interface CreatedEvent {
@@ -61,7 +63,7 @@ export interface CreatedEvent {
 }
 
 /**
- * Creates the event with a Google Meet link and invites the attendee. Google then sends the attendee its
+ * Creates the event, with a Google Meet link unless the class is on WhatsApp, and invites the attendee. Google then sends the attendee its
  * own calendar invitation, and the event appears in the owner's calendar.
  */
 export async function createMeetEvent(
@@ -75,16 +77,18 @@ export async function createMeetEvent(
     conferenceData?: { entryPoints?: { entryPointType: string; uri: string }[] };
   }>(
     config,
-    `/calendars/${encodeURIComponent(config.calendarId)}/events?conferenceDataVersion=1&sendUpdates=all`,
+    `/calendars/${encodeURIComponent(config.calendarId)}/events?conferenceDataVersion=${input.meet ? 1 : 0}&sendUpdates=all`,
     {
       summary: input.summary,
       description: input.description,
       start: { dateTime: input.start.toISOString(), timeZone: input.timeZone },
       end: { dateTime: input.end.toISOString(), timeZone: input.timeZone },
       attendees: [{ email: input.attendee.email, displayName: input.attendee.name }],
-      conferenceData: {
-        createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: 'hangoutsMeet' } },
-      },
+      ...(input.meet && {
+        conferenceData: {
+          createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: 'hangoutsMeet' } },
+        },
+      }),
       reminders: {
         useDefault: false,
         overrides: [

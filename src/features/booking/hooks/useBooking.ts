@@ -25,6 +25,7 @@ const emptyForm: BookingForm = {
   learner: 'child',
   studentName: '',
   course: COURSE_LABELS.nazra,
+  platform: 'meet',
   notes: '',
   company: '',
 };

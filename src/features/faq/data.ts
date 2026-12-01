@@ -9,15 +9,15 @@ export const faqs = [
   },
   {
     q: 'What do we need for the classes?',
-    a: 'A phone, tablet or laptop with a camera, headphones if possible, and a stable internet connection. Classes run on Google Meet: open the link in your browser or the free Meet app, no account needed.',
+    a: 'A phone, tablet or laptop with a camera, headphones if possible, and a stable internet connection. Classes run on Google Meet (open the link in your browser or the free Meet app, no account needed) or as a WhatsApp video call, whichever you choose when you book.',
   },
   {
     q: 'Which times are available?',
-    a: `Classes run ${describeHours(openingHours, openingHours.timeZone, new Date())} ${openingHours.place} time. The booking calendar converts this to your own time zone and shows every open slot, and your Google Meet link is emailed as soon as you book.`,
+    a: `Classes run ${describeHours(openingHours, openingHours.timeZone, new Date())} ${openingHours.place} time. The booking calendar converts this to your own time zone and shows every open slot, and your confirmation is emailed as soon as you book.`,
   },
   {
     q: "Can I sit in on my child's class?",
-    a: 'Yes, always. Join the same Google Meet link from anywhere, or sit beside your child. Nothing happens behind closed doors.',
+    a: 'Yes, always. Join the class from anywhere, or sit beside your child. Nothing happens behind closed doors.',
   },
   {
     q: 'Do you offer Hifz (Quran memorisation) classes?',

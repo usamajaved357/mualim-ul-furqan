@@ -49,8 +49,8 @@ export function BookingExperience() {
             </SplitWords>
           </h1>
           <p className="animate-fade-up text-mist max-w-[560px] text-[18px] text-pretty [animation-delay:300ms]">
-            Pick a time that suits you, meet {site.teacher.name} on Google Meet, and decide afterwards. No
-            payment, no card, no pressure.
+            Pick a time that suits you, meet {site.teacher.name} on Google Meet or WhatsApp, and decide
+            afterwards. No payment, no card, no pressure.
           </p>
         </Container>
       </section>

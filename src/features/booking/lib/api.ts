@@ -8,6 +8,14 @@ export interface Availability {
   slots: string[];
 }
 
+/** Where the class happens: a Google Meet link, or a WhatsApp video call to the number given. */
+export type ClassPlatform = 'meet' | 'whatsapp';
+
+export const PLATFORM_LABELS: Record<ClassPlatform, string> = {
+  meet: 'Google Meet',
+  whatsapp: 'WhatsApp',
+};
+
 export interface BookingPayload {
   start: string;
   timeZone: string;
@@ -17,6 +25,7 @@ export interface BookingPayload {
   learner: 'child' | 'adult';
   studentName: string;
   course: string;
+  platform: ClassPlatform;
   notes: string;
   company: string;
 }

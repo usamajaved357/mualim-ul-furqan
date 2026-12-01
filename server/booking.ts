@@ -2,6 +2,13 @@ import { isValidTimeZone } from './time';
 
 export const COURSES = ['Noorani Qaida', 'Nazra', 'Tajweed', 'Hifz', 'Duas'] as const;
 export const LEARNERS = ['child', 'adult'] as const;
+/** Where the class happens: a Google Meet link, or a WhatsApp video call to the number given. */
+export const PLATFORMS = ['meet', 'whatsapp'] as const;
+export type Platform = (typeof PLATFORMS)[number];
+export const PLATFORM_LABELS: Record<Platform, string> = {
+  meet: 'Google Meet',
+  whatsapp: 'WhatsApp video call',
+};
 
 export interface BookingRequest {
   start: string;
@@ -12,6 +19,7 @@ export interface BookingRequest {
   learner: (typeof LEARNERS)[number];
   studentName: string;
   course: (typeof COURSES)[number];
+  platform: Platform;
   notes: string;
   /** Honeypot: real visitors never fill this in. */
   company?: string;
@@ -44,6 +52,9 @@ export function parseBookingRequest(
     course: (COURSES as readonly string[]).includes(b.course as string)
       ? (b.course as BookingRequest['course'])
       : 'Noorani Qaida',
+    platform: (PLATFORMS as readonly string[]).includes(b.platform as string)
+      ? (b.platform as Platform)
+      : 'meet',
     notes: text(b.notes, 600),
     company: text(b.company, 80),
   };
@@ -53,7 +64,9 @@ export function parseBookingRequest(
   if (!isValidTimeZone(value.timeZone)) errors.timeZone = 'Unknown time zone.';
   if (value.name.length < 2) errors.name = 'Please enter your name.';
   if (!EMAIL.test(value.email)) errors.email = 'Please enter a valid email address.';
-  if (value.phone && !/^[+\d][\d\s()-]{6,}$/.test(value.phone)) errors.phone = 'Please check this number.';
+  if (value.platform === 'whatsapp' && !value.phone) errors.phone = 'Please enter your WhatsApp number.';
+  else if (value.phone && !/^[+\d][\d\s()-]{6,}$/.test(value.phone))
+    errors.phone = 'Please check this number.';
   if (value.learner === 'child' && value.studentName.length < 2) {
     errors.studentName = "Please enter your child's first name.";
   }

@@ -1,16 +1,25 @@
 import { Rosette } from '@/components/decor/Rosette';
 import { ButtonLink, Icon } from '@/components/ui';
-import type { BookingResult } from '../lib/api';
+import type { BookingResult, ClassPlatform } from '../lib/api';
 import { formatDayLong, formatTime, timeZoneCity } from '../lib/calendar';
 
 interface BookingConfirmedProps {
   result: BookingResult;
   email: string;
+  platform: ClassPlatform;
+  phone: string;
   timeZone: string;
   onReset: () => void;
 }
 
-export function BookingConfirmed({ result, email, timeZone, onReset }: BookingConfirmedProps) {
+export function BookingConfirmed({
+  result,
+  email,
+  platform,
+  phone,
+  timeZone,
+  onReset,
+}: BookingConfirmedProps) {
   const start = new Date(result.start);
   return (
     <div className="flex flex-col items-center gap-5 py-4 text-center" role="status">
@@ -40,19 +49,29 @@ export function BookingConfirmed({ result, email, timeZone, onReset }: BookingCo
             {result.emailed ? '. Check your spam folder if it is not there in a few minutes.' : '.'}
           </span>
         </p>
-        <p className="flex items-start gap-3">
-          <Icon name="video" size={20} className="text-brand mt-0.5 shrink-0" />
-          <span>
-            {result.meetLink ? (
-              <>
-                Google Meet link: <span className="font-bold break-all">{result.meetLink}</span>. It is also
-                in your Google Calendar invitation.
-              </>
-            ) : (
-              'The Google Meet link will be sent to your email before the class.'
-            )}
-          </span>
-        </p>
+        {platform === 'whatsapp' ? (
+          <p className="flex items-start gap-3">
+            <Icon name="whatsapp" size={20} className="text-whatsapp mt-0.5 shrink-0" />
+            <span>
+              Your teacher will video call you on WhatsApp at <strong>{phone}</strong> at the class time.
+              Please keep WhatsApp open and your phone nearby.
+            </span>
+          </p>
+        ) : (
+          <p className="flex items-start gap-3">
+            <Icon name="video" size={20} className="text-brand mt-0.5 shrink-0" />
+            <span>
+              {result.meetLink ? (
+                <>
+                  Google Meet link: <span className="font-bold break-all">{result.meetLink}</span>. It is also
+                  in your Google Calendar invitation.
+                </>
+              ) : (
+                'The Google Meet link will be sent to your email before the class.'
+              )}
+            </span>
+          </p>
+        )}
       </div>
 
       {result.demo && (
@@ -62,7 +81,7 @@ export function BookingConfirmed({ result, email, timeZone, onReset }: BookingCo
       )}
 
       <div className="flex flex-wrap justify-center gap-2.5">
-        {result.meetLink && (
+        {platform === 'meet' && result.meetLink && (
           <ButtonLink href={result.meetLink} iconLeft="video" size="lg">
             Open Google Meet
           </ButtonLink>
