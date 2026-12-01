@@ -1,4 +1,5 @@
 import { openingHours } from '@/config/hours';
+import { site } from '@/config/site';
 import { describeHours } from '@/lib/timezone';
 
 export const faqs = [
@@ -29,6 +30,10 @@ export const faqs = [
   {
     q: 'Do you have a female teacher?',
     a: 'Not yet. Classes for sisters and girls with a female teacher are coming soon, in sha Allah. Join the waiting list on WhatsApp.',
+  },
+  {
+    q: 'How much do classes cost?',
+    a: `Fees depend on the course and how many classes a week suit you. Message us on WhatsApp or email ${site.contact.email} and we will share a plan for your family. Your first 30-minute class is free either way.`,
   },
   {
     q: 'How do I pay?',

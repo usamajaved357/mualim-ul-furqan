@@ -7,7 +7,7 @@ import { anchors, site } from '@/config/site';
 const shortcuts: { label: string; note: string; href: string; icon: IconName }[] = [
   { label: 'Courses', note: 'Qaida to Hifz', href: '/#courses', icon: 'book' },
   { label: 'How it works', note: 'Three easy steps', href: '/#how', icon: 'sparkle' },
-  { label: 'Pricing', note: 'Simple monthly plans', href: '/#pricing', icon: 'calendar' },
+  { label: 'Your teacher', note: 'Meet Qari Abu Sufyan', href: '/#teachers', icon: 'user' },
   { label: 'Questions', note: 'Answers to common ones', href: '/#faq', icon: 'message' },
 ];
 

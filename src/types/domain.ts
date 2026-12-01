@@ -2,8 +2,6 @@
 export type CourseId = 'qaida' | 'nazra' | 'tajweed' | 'hifz' | 'duas';
 export type Learner = 'child' | 'adult';
 export type Audience = 'kids' | 'adults';
-/** ISO 4217 currency code, e.g. "USD", "GBP", "PKR". */
-export type CurrencyCode = string;
 
 /** Average rating from a real review source (e.g. Google), shown as stars + "N reviews". */
 export interface Rating {

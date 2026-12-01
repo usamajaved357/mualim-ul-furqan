@@ -48,7 +48,7 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const external = /^https?:\/\//.test(href);
   // Routes inside the app (e.g. /book) navigate client-side, so in-page state such as the course picked in the
-  // hero carries over. Section links (/#pricing) stay plain anchors so the browser scrolls to them.
+  // hero carries over. Section links (/#faq) stay plain anchors so the browser scrolls to them.
   const route = href.startsWith('/') && !href.includes('#');
   const props = {
     onClick: (event: MouseEvent<HTMLAnchorElement>) => {

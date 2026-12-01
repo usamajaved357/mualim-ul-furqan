@@ -14,7 +14,7 @@ export function buildWhatsAppLink(message?: string, number: string = site.contac
 export const whatsappMessages = {
   general: 'Assalamu alaikum, I would like to know more about your Quran classes.',
   trial: 'Assalamu alaikum, I would like to book a free trial class.',
-  customPlan: 'Assalamu alaikum, I need a custom plan (1 class a week / siblings).',
+  fees: 'Assalamu alaikum, I would like to know the fees for your Quran classes.',
 } as const;
 
 /** Pre-filled enquiry about one course, e.g. "… about your Tajweed classes." */

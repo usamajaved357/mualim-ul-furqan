@@ -1,6 +1,6 @@
 import { Rosette } from '@/components/decor/Rosette';
 import { ButtonLink, Icon } from '@/components/ui';
-import { anchors } from '@/config/site';
+import { anchors, site } from '@/config/site';
 import { setBookingIntent } from '@/lib/bookingIntent';
 import { buildWhatsAppLink, courseEnquiry } from '@/lib/whatsapp';
 import type { Programme } from '../data';
@@ -51,10 +51,10 @@ export function Included({ programme }: { programme: Programme }) {
           Ask about {programme.label}
         </ButtonLink>
         <a
-          href={anchors.pricing}
+          href={`mailto:${site.contact.email}?subject=${encodeURIComponent(`Fees for ${programme.label} classes`)}`}
           className="text-gold self-center pt-1 text-[15px] font-bold hover:text-white"
         >
-          See pricing
+          Ask about fees
         </a>
       </div>
     </div>

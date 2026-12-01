@@ -67,7 +67,6 @@ export const navLinks = [
   { label: 'How it works', href: '/#how' },
   { label: 'Classroom', href: '/#classroom' },
   { label: 'Teachers', href: '/#teachers' },
-  { label: 'Pricing', href: '/#pricing' },
   // Rename to 'Reviews' (here and in Footer) once real reviews are in features/reviews/data.ts.
   { label: 'Track record', href: '/#reviews' },
 ] as const;
@@ -77,5 +76,4 @@ export const anchors = {
   /** The booking page (its own route, not a section of the homepage). */
   book: '/book',
   hifz: '/#hifz',
-  pricing: '/#pricing',
 } as const;

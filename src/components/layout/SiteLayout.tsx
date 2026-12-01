@@ -8,7 +8,7 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 
 /**
- * Scroll to top on route change. When a page opens with a hash (e.g. /#pricing from an ad or another page), scroll
+ * Scroll to top on route change. When a page opens with a hash (e.g. /#faq from an ad or another page), scroll
  * to that section once it has rendered: the browser's own jump happens before the app has drawn the page.
  */
 function useScrollToTopOnNavigate() {

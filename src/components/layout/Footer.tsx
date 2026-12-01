@@ -16,7 +16,6 @@ const columns = [
       { label: 'How it works', href: '/#how' },
       { label: 'Classroom', href: '/#classroom' },
       { label: 'Your teacher', href: '/#teachers' },
-      { label: 'Pricing', href: '/#pricing' },
       { label: 'FAQ', href: '/#faq' },
     ],
   },

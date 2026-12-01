@@ -165,9 +165,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The website does not use advertising or analytics cookies, and does not track you across other
-          sites. The only thing it saves in your browser is the currency you choose on the pricing section, so
-          prices stay in your currency next time. You can clear it at any time in your browser settings.
+          The website does not use advertising or analytics cookies, does not track you across other sites,
+          and does not save anything about you in your browser.
         </p>
         <p>
           If we ever add advertising or analytics tools, such as the Meta Pixel, we will update this page
@@ -251,7 +250,7 @@ export function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="25 November 2026"
+      updated="1 December 2026"
       intro="What we collect when you book or study with us, why we need it, who helps us handle it, and how to have it deleted."
       sections={sections}
     />

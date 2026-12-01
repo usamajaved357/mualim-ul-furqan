@@ -7,7 +7,7 @@ const Email = () => <a href={`mailto:${email}`}>{email}</a>;
 
 /** The academy's notice period for moving or cancelling a booked class. */
 const NOTICE_HOURS = 12;
-/** Discount on each additional child from the same family (keep in step with pricing/data.ts). */
+/** Discount on each additional child from the same family. */
 const SIBLING_DISCOUNT = '10%';
 
 /**
@@ -82,9 +82,8 @@ const sections: LegalSection[] = [
           before each month starts, and your weekly class times are confirmed once it is paid.
         </li>
         <li>
-          Prices are set and billed in US dollars. Prices shown in other currencies on the website are a guide
-          at recent exchange rates; the amount on your Payoneer request is the amount due. Any fees your bank
-          or card provider charges are yours.
+          Fees are agreed with you directly, by WhatsApp or email, before your first paid month. The amount on
+          your Payoneer request is the amount due. Any fees your bank or card provider charges are yours.
         </li>
         <li>
           <strong>Sibling discount:</strong> {SIBLING_DISCOUNT} off the plan for the second and each
@@ -213,7 +212,7 @@ export function TermsPage() {
   return (
     <LegalPage
       title="Terms of service"
-      updated="25 November 2026"
+      updated="1 December 2026"
       intro="The simple rules for free classes, payment, rescheduling, cancelling and keeping children safe online."
       sections={sections}
     />

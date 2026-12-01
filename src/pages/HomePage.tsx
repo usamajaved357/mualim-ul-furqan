@@ -3,7 +3,6 @@ import { FaqSection, faqs } from '@/features/faq';
 import { HadithBand } from '@/features/hadith';
 import { Hero } from '@/features/hero';
 import { HowItWorks } from '@/features/how-it-works';
-import { PricingSection } from '@/features/pricing';
 import { ProgrammesSection } from '@/features/programmes';
 import { ReviewsSection } from '@/features/reviews';
 import { StatsBar } from '@/features/stats';
@@ -38,7 +37,6 @@ export function HomePage() {
       <ClassroomSection />
       <HadithBand />
       <TeachersSection />
-      <PricingSection />
       <ReviewsSection />
       <FaqSection />
     </>

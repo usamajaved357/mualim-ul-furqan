@@ -108,7 +108,6 @@ src/
 │   │   └── index.ts        Public API of the feature
 │   ├── stats/  how-it-works/  programmes/  why-us/  classroom/
 │   ├── hadith/  teachers/
-│   ├── pricing/            Plans, country/currency menu (any currency, from the visitor’s country via /api/geo, live rates via /api/rates), per-class maths
 │   ├── reviews/            Track record until real reviews exist; then cards, filters, rating
 │   ├── faq/
 │   └── booking/            /book page: day picker, time slots, details form, live summary, confirmation
@@ -123,7 +122,7 @@ src/
 │   └── env.ts              Typed env access
 ├── lib/                    whatsapp links, Meta Pixel wrapper, cn()
 ├── hooks/                  useInView (scroll reveal)
-├── types/domain.ts         Shared domain types (CourseId, Region, CurrencyCode…)
+├── types/domain.ts         Shared domain types (CourseId, Region…)
 └── styles/globals.css      Tailwind v4 theme tokens (colours, fonts, animations)
 ```
 
@@ -131,8 +130,8 @@ src/
 
 - Features import from `components/`, `lib/`, `config/` and `types/`, **never from other features**. Shared UI goes
   to `components/`.
-- Content lives in each feature's `data.ts`, so editing text or prices never means touching JSX.
-- Pure logic (prices, summaries, filters) goes in `lib/` next to its `*.test.ts`.
+- Content lives in each feature's `data.ts`, so editing text never means touching JSX.
+- Pure logic (summaries, filters) goes in `lib/` next to its `*.test.ts`.
 - Brand colours and fonts are Tailwind tokens in `styles/globals.css` (`bg-night`, `text-gold`, `font-diwani`…).
 
 ## Editing content
@@ -140,7 +139,6 @@ src/
 | What                               | Where                             |
 | ---------------------------------- | --------------------------------- |
 | Name, teacher, contact, rating     | `src/config/site.ts`              |
-| Prices & plans                     | `src/features/pricing/data.ts`    |
 | Courses (all five programmes)      | `src/features/programmes/data.ts` |
 | Reviews, milestones                | `src/features/reviews/data.ts`    |
 | Teacher card (photo, availability) | `src/features/teachers/data.ts`   |
@@ -173,7 +171,7 @@ when no `404.html` exists.
 
 | Role                       | Font              | Source                                    |
 | -------------------------- | ----------------- | ----------------------------------------- |
-| Headings, prices, numbers  | Manrope           | Google Fonts (OFL)                        |
+| Headings and numbers       | Manrope           | Google Fonts (OFL)                        |
 | Body text                  | Plus Jakarta Sans | Google Fonts (OFL)                        |
 | Logo and decorative Arabic | A Thuluth         | Self-hosted: `public/fonts/a-thuluth.ttf` |
 | Hadith, surah titles       | Amiri             | Google Fonts (OFL)                        |

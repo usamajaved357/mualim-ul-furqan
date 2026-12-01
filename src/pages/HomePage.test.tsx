@@ -17,7 +17,7 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /quran lessons your child will look forward/i,
     );
-    for (const id of ['how', 'courses', 'hifz', 'classroom', 'teachers', 'pricing', 'reviews', 'faq']) {
+    for (const id of ['how', 'courses', 'hifz', 'classroom', 'teachers', 'reviews', 'faq']) {
       expect(document.getElementById(id)).not.toBeNull();
     }
   });
@@ -37,21 +37,6 @@ describe('HomePage', () => {
       within(screen.getByRole('group', { name: 'Learner' })).getByRole('button', { name: 'Myself' }),
     );
     expect(screen.getByText('Free 30-min Tajweed trial for you')).toBeInTheDocument();
-  });
-
-  it('shows prices in the currency of the country picked from the menu', async () => {
-    renderHome();
-    const user = userEvent.setup();
-    await user.click(
-      screen.getByRole('button', { expanded: false, name: /Choose your country|United|Pakistan/ }),
-    );
-    await user.type(
-      screen.getByRole('combobox', { name: 'Search countries or currencies' }),
-      'United Kingdom',
-    );
-    await user.click(screen.getByRole('option', { name: /United Kingdom/ }));
-    expect(screen.getAllByText(/^£\d/).length).toBeGreaterThanOrEqual(4);
-    expect(screen.getByText(/billed as \$49\.99 USD/)).toBeInTheDocument();
   });
 
   it('switches programme tabs', async () => {
