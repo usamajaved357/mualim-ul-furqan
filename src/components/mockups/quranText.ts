@@ -1,29 +1,25 @@
 import type { Ayah } from './MushafPanel';
 
 /**
- * Surah Al-Fatiha for the lesson mockups, fully vowelled, in the standard (imla'i) spelling rather than the
- * Uthmani script: long vowels are written with a full alif (مَالِكِ، الْعَالَمِينَ، الصِّرَاطَ).
+ * Surah Al-Fatiha as printed in the 16-line Indo-Pak mushaf most families in Pakistan and the diaspora read
+ * from: standing zabar for the long a (الرَّحۡمٰنِ، مٰلِكِ، الۡعٰلَمِيۡنَ), jazm (ۡ) on every sakin letter
+ * including the long-vowel letters (الرَّحِيۡمِ، يَوۡمِ), a vowel on the opening alif (اَلۡحَمۡدُ، اِيَّاكَ،
+ * اِهۡدِنَا، اَنۡعَمۡتَ), the ۙ stop sign after عَلَيۡهِمۡ, and the madd over الضَّآلِّيۡنَ.
  *
- * Why: the site sets it in its calligraphy font, A Thuluth, which has no glyph for the Uthmani small alif
- * (U+0670) and draws a fatha in its place. In the Uthmani text that would turn مَٰلِكِ (maaliki) into مَلِكِ
- * (maliki) and change the recitation. The imla'i spelling reads the same as Hafs and every mark in it renders
- * correctly in this font. Each ayah is NFC-normalised so a vowel mark always precedes the shadda, the only
- * order in which A Thuluth draws the shadda.
+ * Set it in the Quran font (Amiri Quran, `font-quran`), never the calligraphy font: A Thuluth cannot position
+ * vowel marks, so harakat land on the wrong letters.
  */
 const ayat: [text: string, number: string][] = [
-  ['بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ', '١'],
-  ['الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', '٢'],
-  ['الرَّحْمَنِ الرَّحِيمِ', '٣'],
-  ['مَالِكِ يَوْمِ الدِّينِ', '٤'],
-  ['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', '٥'],
-  ['اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', '٦'],
-  ['صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', '٧'],
+  ['بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ', '١'],
+  ['اَلۡحَمۡدُ لِلّٰهِ رَبِّ الۡعٰلَمِيۡنَ', '٢'],
+  ['الرَّحۡمٰنِ الرَّحِيۡمِ', '٣'],
+  ['مٰلِكِ يَوۡمِ الدِّيۡنِ', '٤'],
+  ['اِيَّاكَ نَعۡبُدُ وَاِيَّاكَ نَسۡتَعِيۡنُ', '٥'],
+  ['اِهۡدِنَا الصِّرَاطَ الۡمُسۡتَقِيۡمَ', '٦'],
+  ['صِرَاطَ الَّذِيۡنَ اَنۡعَمۡتَ عَلَيۡهِمۡ ۙ غَيۡرِ الۡمَغۡضُوۡبِ عَلَيۡهِمۡ وَلَا الضَّآلِّيۡنَ', '٧'],
 ];
 
-export const AL_FATIHA: readonly Ayah[] = ayat.map(([text, number]) => ({
-  text: text.normalize('NFC'),
-  number,
-}));
+export const AL_FATIHA: readonly Ayah[] = ayat.map(([text, number]) => ({ text, number }));
 
 /** The Bismillah, in the same spelling and font as the ayat. */
 export const BISMILLAH = AL_FATIHA[0]!.text;

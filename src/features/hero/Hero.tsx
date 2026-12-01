@@ -67,7 +67,7 @@ export function Hero() {
               <p
                 lang="ar"
                 dir="rtl"
-                className="font-calligraphy text-gold-leaf w-fit text-[clamp(32px,3.2vw,42px)] leading-[1.9]"
+                className="font-quran text-gold-leaf w-fit text-[clamp(28px,2.8vw,36px)] leading-[2.1]"
               >
                 {BISMILLAH}
               </p>

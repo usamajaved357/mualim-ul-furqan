@@ -8,7 +8,7 @@ const tints = [
   { panel: 'bg-[linear-gradient(160deg,#e3f5ec,#c4e8d6)]', ink: 'text-brand-dark' },
 ];
 
-/** The three parts of every lesson, each with its Arabic term in calligraphy with full harakat. */
+/** The three parts of every lesson, each with its Arabic term and full harakat (Naskh, which places every mark). */
 export function MethodCards({ parts }: { parts: ProgrammePart[] }) {
   return (
     <div className="flex flex-col gap-5">
@@ -27,7 +27,7 @@ export function MethodCards({ parts }: { parts: ProgrammePart[] }) {
                 lang="ar"
                 dir="rtl"
                 className={cn(
-                  'font-calligraphy flex h-28 items-center justify-center rounded-[22px] text-[48px] leading-[1.6] font-bold',
+                  'font-naskh flex h-28 items-center justify-center rounded-[22px] text-[40px] leading-[1.9] font-bold',
                   tint.panel,
                   tint.ink,
                 )}

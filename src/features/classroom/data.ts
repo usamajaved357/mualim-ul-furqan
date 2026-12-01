@@ -42,20 +42,24 @@ export const rightFeatures: ClassroomFeature[] = [
   },
 ];
 
+/**
+ * The rules in the ayah highlighted on the shared page (Al-Fatiha 6, اِهۡدِنَا الصِّرَاطَ الۡمُسۡتَقِيۡمَ): the lam of
+ * الصِّرَاطَ merges into the ص, the madd on صِرَا, and the heavy ص and ط. Change these with the ayah.
+ */
 export const tajweedTags = [
-  { label: 'Ikhfa', className: 'bg-mint text-brand' },
+  { label: 'Lam shamsiyyah', className: 'bg-mint text-brand' },
   { label: 'Madd · 2 counts', className: 'bg-sand text-earth' },
-  { label: 'Qalqalah', className: 'bg-[#fbe7e5] text-[#8e2f2b]' },
+  { label: 'Tafkheem', className: 'bg-[#fbe7e5] text-[#8e2f2b]' },
 ] as const;
 
 /** Example call shown in the classroom mockup (illustrative names and code). */
 export const classroomCall = {
   lesson: 'Tajweed lesson',
-  code: 'mqf-tjwd-nun',
+  code: 'mqf-tjwd-fth',
   time: '5:30 PM',
   student: 'Aisha',
   parent: 'Mum',
-  caption: 'Beautiful! Now hold the ghunnah for two counts on the noon.',
+  caption: 'Beautiful! Keep the ṣād heavy in aṣ-ṣirāṭ, and hold the madd for two counts.',
 } as const;
 
 export const setupChecklist = ['Camera', 'Microphone', 'Google Meet'] as const;

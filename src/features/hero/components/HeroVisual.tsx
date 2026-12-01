@@ -70,7 +70,7 @@ export function HeroVisual() {
 
             <div className="mx-auto mb-4 flex w-fit items-center gap-3 rounded-full border border-[#d9b871] bg-[linear-gradient(180deg,#fff7e2,#f8e6bb)] px-5 shadow-[inset_0_1px_0_white]">
               <StarGlyph className="size-2.5 text-[#c99a45]" />
-              {/* The surah title is a heading, so it takes the calligraphy font; the ayat stay in Amiri Quran. */}
+              {/* The surah title is a heading, so it takes the calligraphy font; the ayat use the Quran font, which places every harakah. */}
               <p lang="ar" dir="rtl" className="font-calligraphy text-bronze text-[22px] leading-[1.9]">
                 سورة الفاتحة
               </p>
@@ -84,7 +84,7 @@ export function HeroVisual() {
                   <li
                     key={ayah.number}
                     className={cn(
-                      'font-calligraphy relative mx-auto w-fit rounded-2xl px-4 text-[27px] leading-[2.2] transition-colors duration-700 sm:text-[31px]',
+                      'font-quran relative mx-auto w-fit rounded-2xl px-3 text-[clamp(20px,2.4vw,30px)] leading-[2.35] whitespace-nowrap transition-colors duration-700',
                       active ? 'text-[#13251f]' : 'text-[#13251f]/75',
                     )}
                   >
@@ -124,7 +124,7 @@ export function HeroVisual() {
       </div>
 
       {/* Parent watching */}
-      <div className="card-night absolute top-[38%] -right-2 hidden items-center gap-2.5 rounded-full py-2 pr-4 pl-2 sm:flex">
+      <div className="card-night absolute bottom-[13%] -left-2 hidden items-center gap-2.5 rounded-full py-2 pr-4 pl-2 sm:flex">
         <span className="bg-gold/15 text-gold flex size-8 items-center justify-center rounded-full">
           <Icon name="eye" size={16} strokeWidth={2.2} />
         </span>
